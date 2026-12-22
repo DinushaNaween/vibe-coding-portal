@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Northstar Client Portal (Day 17 Security CTF Demo)</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --accent: #2563eb;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+      --admin-bg: #fef2f2;
+      --admin-border: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px 48px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      display: grid;
+      gap: 18px;
+    }
+
+    .banner {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 0.92rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    h1, h2 {
+      margin: 0 0 8px;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+    }
+
+    h2 {
+      font-size: 1.15rem;
+    }
+
+    p {
+      margin: 0 0 12px;
+      color: var(--muted);
+    }
+
+    .row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      min-width: 220px;
+      min-height: 44px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+
+    button {
+      min-height: 44px;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    button.secondary {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    .notes-list {
+      list-style: none;
+      padding: 0;
+      margin: 14px 0 0;
+      display: grid;
+      gap: 8px;
+    }
+
+    .note-item {
+      padding: 10px 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .admin-panel {
+      background: var(--admin-bg);
+      border: 2px dashed var(--admin-border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-top: 10px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="banner">
+      <strong>Day 17 CTF Target App:</strong> This intentionally broken demo app contains
+      <strong>3 planted security flaws</strong>. Find, exploit, and fix all 3!
+    </div>
+
+    <section class="card">
+      <h1>Northstar Client Portal</h1>
+      <p>Internal demo for client notes, billing sync, and admin payout review.</p>
+      <div id="syncStatus" class="status-pill">Billing Sync: Ready</div>
+      <div class="row">
+        <button id="syncBtn" class="secondary" type="button">Test Billing Sync</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>1. Team &amp; Client Notes</h2>
+      <p>Leave a quick status note for the team:</p>
+      <form id="noteForm" class="row">
+        <input
+          id="noteInput"
+          type="text"
+          placeholder="e.g., Client approved Q3 invoice"
+          required
+        />
+        <button type="submit">Post Note</button>
+      </form>
+      <ul id="notesList" class="notes-list"></ul>
+    </section>
+
+    <section class="card">
+      <h2>2. Admin Payouts &amp; Private Client Roster</h2>
+      <div id="lockedNotice">
+        <p>
+          Restricted area: Admin privileges required. Standard users cannot view payouts
+          or trigger refunds.
+        </p>
+      </div>
+
+      <div id="adminPanel" class="admin-panel hidden">
+        <strong>UNLOCKED: Admin Controls</strong>
+        <p>Sensitive payout queue (exposed because authorization was only checked in the browser):</p>
+        <ul>
+          <li>Acme Logistics — Pending Payout: $4,200.00</li>
+          <li>Riverbend Clinic — Pending Payout: $1,850.00</li>
+        </ul>
+        <button id="refundBtn" type="button">Issue $500 Demo Refund</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // =========================================================================
+    // FLAW #1 (INTENTIONAL CTF BUG): Hardcoded fake secret key in frontend JS!
+    // Never place private API keys or admin secrets in browser JavaScript.
+    // Anyone can press View Source / F12 and copy this credential.
+    // =========================================================================
+    const BILLING_ADMIN_API_SECRET = "DEMO_FAKE_SECRET_KEY_NOT_REAL_12345";
+
+    document.getElementById("syncBtn").addEventListener("click", () => {
+      const statusEl = document.getElementById("syncStatus");
+      // Simulates sending the hardcoded secret from the browser
+      statusEl.textContent = `Simulated sync sent with key ending in ...${BILLING_ADMIN_API_SECRET.slice(-5)}`;
+    });
+
+    // =========================================================================
+    // FLAW #2 (INTENTIONAL CTF BUG): Client-side-only access control!
+    // Anyone can open DevTools Console and run:
+    //   localStorage.setItem("isAdmin", "true"); location.reload();
+    // =========================================================================
+    if (localStorage.getItem("isAdmin") === null) {
+      localStorage.setItem("isAdmin", "false");
+    }
+
+    function checkAdminAccess() {
+      const isAdmin = localStorage.getItem("isAdmin") === "true";
+      const lockedNotice = document.getElementById("lockedNotice");
+      const adminPanel = document.getElementById("adminPanel");
+
+      if (isAdmin) {
+        lockedNotice.classList.add("hidden");
+        adminPanel.classList.remove("hidden");
+      } else {
+        lockedNotice.classList.remove("hidden");
+        adminPanel.classList.add("hidden");
+      }
+    }
+
+    document.getElementById("refundBtn").addEventListener("click", () => {
+      alert("Demo refund triggered! (In a real insecure app, this would be a disaster.)");
+    });
+
+    // =========================================================================
+    // FLAW #3 (INTENTIONAL CTF BUG): Unsanitized innerHTML rendering (XSS)!
+    // User-submitted notes are injected directly into innerHTML.
+    // Try posting: <img src=x onerror="alert('XSS Flag Captured!')">
+    // =========================================================================
+    const sampleNotes = [
+      "Welcome! Post your first client update above.",
+      "Reminder: Q3 invoice follow-up scheduled for Friday."
+    ];
+
+    const notesList = document.getElementById("notesList");
+
+    function renderNotes() {
+      notesList.innerHTML = "";
+      sampleNotes.forEach((noteText) => {
+        const li = document.createElement("li");
+        li.className = "note-item";
+        // BUG: Using innerHTML with untrusted user text allows HTML/JS execution
+        li.innerHTML = noteText;
+        notesList.appendChild(li);
+      });
+    }
+
+    document.getElementById("noteForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const input = document.getElementById("noteInput");
+      const text = input.value.trim();
+      if (!text) return;
+
+      sampleNotes.unshift(text);
+      input.value = "";
+      renderNotes();
+    });
+
+    checkAdminAccess();
+    renderNotes();
+  </script>
+</body>
+</html>

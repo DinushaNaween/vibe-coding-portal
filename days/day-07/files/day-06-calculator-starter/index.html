@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simple Calculator — Day 6 Starter</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --btn-bg: #f8fafc;
+      --btn-hover: #e2e8f0;
+      --op-bg: #e0e7ff;
+      --op-text: #3730a3;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --danger-bg: #fee2e2;
+      --danger-text: #991b1b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .calculator {
+      width: 100%;
+      max-width: 340px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+    }
+
+    .calc-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .calc-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+
+    .display {
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 12px;
+      padding: 16px;
+      text-align: right;
+      margin-bottom: 16px;
+      min-height: 82px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      overflow: hidden;
+    }
+
+    .expression {
+      font-size: 0.85rem;
+      color: #94a3b8;
+      min-height: 1.2em;
+      word-break: break-all;
+    }
+
+    .result {
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1.2;
+      word-break: break-all;
+    }
+
+    .keys {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    button {
+      min-height: 52px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--btn-bg);
+      color: var(--text);
+      font-size: 1.125rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.05s ease;
+    }
+
+    button:hover {
+      background: var(--btn-hover);
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    button.operator {
+      background: var(--op-bg);
+      color: var(--op-text);
+      border-color: #c7d2fe;
+    }
+
+    button.operator:hover {
+      background: #c7d2fe;
+    }
+
+    button.clear {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border-color: #fecaca;
+    }
+
+    button.clear:hover {
+      background: #fecaca;
+    }
+
+    button.equals {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    button.equals:hover {
+      background: var(--accent-hover);
+    }
+
+    button.span-two {
+      grid-column: span 2;
+    }
+  </style>
+</head>
+<body>
+  <main class="calculator" aria-label="Simple Calculator">
+    <div class="calc-header">
+      <span class="calc-title">Day 6 Calculator</span>
+    </div>
+
+    <div class="display" aria-live="polite">
+      <div class="expression" id="expression"></div>
+      <div class="result" id="result">0</div>
+    </div>
+
+    <div class="keys">
+      <button type="button" class="clear span-two" data-action="clear">AC</button>
+      <button type="button" data-action="backspace" aria-label="Backspace">⌫</button>
+      <button type="button" class="operator" data-operator="/">÷</button>
+
+      <button type="button" data-digit="7">7</button>
+      <button type="button" data-digit="8">8</button>
+      <button type="button" data-digit="9">9</button>
+      <button type="button" class="operator" data-operator="*">×</button>
+
+      <button type="button" data-digit="4">4</button>
+      <button type="button" data-digit="5">5</button>
+      <button type="button" data-digit="6">6</button>
+      <button type="button" class="operator" data-operator="-">−</button>
+
+      <button type="button" data-digit="1">1</button>
+      <button type="button" data-digit="2">2</button>
+      <button type="button" data-digit="3">3</button>
+      <button type="button" class="operator" data-operator="+">+</button>
+
+      <button type="button" class="span-two" data-digit="0">0</button>
+      <button type="button" data-digit=".">.</button>
+      <button type="button" class="equals" data-action="equals">=</button>
+    </div>
+  </main>
+
+  <script>
+    const expressionEl = document.getElementById("expression");
+    const resultEl = document.getElementById("result");
+    const keysEl = document.querySelector(".keys");
+
+    let currentInput = "0";
+    let previousInput = "";
+    let pendingOperator = null;
+    let shouldResetScreen = false;
+
+    function updateDisplay() {
+      resultEl.textContent = currentInput;
+      if (pendingOperator && previousInput !== "") {
+        const symbolMap = { "+": "+", "-": "−", "*": "×", "/": "÷" };
+        expressionEl.textContent = `${previousInput} ${symbolMap[pendingOperator]}`;
+      } else {
+        expressionEl.textContent = "";
+      }
+    }
+
+    function appendDigit(digit) {
+      if (currentInput === "Error") {
+        currentInput = "0";
+      }
+      if (shouldResetScreen) {
+        currentInput = digit === "." ? "0." : digit;
+        shouldResetScreen = false;
+        updateDisplay();
+        return;
+      }
+      if (digit === "." && currentInput.includes(".")) {
+        return;
+      }
+      if (currentInput === "0" && digit !== ".") {
+        currentInput = digit;
+      } else {
+        currentInput += digit;
+      }
+      updateDisplay();
+    }
+
+    function chooseOperator(operator) {
+      if (currentInput === "Error") return;
+      if (pendingOperator !== null && !shouldResetScreen) {
+        compute();
+      }
+      previousInput = currentInput;
+      pendingOperator = operator;
+      shouldResetScreen = true;
+      updateDisplay();
+    }
+
+    function compute() {
+      if (pendingOperator === null || previousInput === "") return;
+
+      const prev = parseFloat(previousInput);
+      const curr = parseFloat(currentInput);
+
+      if (Number.isNaN(prev) || Number.isNaN(curr)) return;
+
+      let answer;
+      switch (pendingOperator) {
+        case "+":
+          answer = prev + curr;
+          break;
+        case "-":
+          answer = prev - curr;
+          break;
+        case "*":
+          answer = prev * curr;
+          break;
+        case "/":
+          if (curr === 0) {
+            currentInput = "Error";
+            previousInput = "";
+            pendingOperator = null;
+            shouldResetScreen = true;
+            updateDisplay();
+            return;
+          }
+          answer = prev / curr;
+          break;
+        default:
+          return;
+      }
+
+      // Avoid long floating-point artifacts like 0.1 + 0.2 = 0.30000000000000004
+      currentInput = String(Math.round(answer * 1e10) / 1e10);
+      previousInput = "";
+      pendingOperator = null;
+      shouldResetScreen = true;
+      updateDisplay();
+    }
+
+    function clearAll() {
+      currentInput = "0";
+      previousInput = "";
+      pendingOperator = null;
+      shouldResetScreen = false;
+      updateDisplay();
+    }
+
+    function backspace() {
+      if (shouldResetScreen || currentInput === "Error") {
+        clearAll();
+        return;
+      }
+      currentInput = currentInput.length > 1 ? currentInput.slice(0, -1) : "0";
+      updateDisplay();
+    }
+
+    keysEl.addEventListener("click", (event) => {
+      const btn = event.target.closest("button");
+      if (!btn) return;
+
+      if (btn.dataset.digit !== undefined) {
+        appendDigit(btn.dataset.digit);
+      } else if (btn.dataset.operator !== undefined) {
+        chooseOperator(btn.dataset.operator);
+      } else if (btn.dataset.action === "equals") {
+        compute();
+      } else if (btn.dataset.action === "clear") {
+        clearAll();
+      } else if (btn.dataset.action === "backspace") {
+        backspace();
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if ((event.key >= "0" && event.key <= "9") || event.key === ".") {
+        appendDigit(event.key);
+      } else if (["+", "-", "*", "/"].includes(event.key)) {
+        chooseOperator(event.key);
+      } else if (event.key === "Enter" || event.key === "=") {
+        event.preventDefault();
+        compute();
+      } else if (event.key === "Backspace") {
+        backspace();
+      } else if (event.key === "Escape") {
+        clearAll();
+      }
+    });
+
+    updateDisplay();
+  </script>
+</body>
+</html>

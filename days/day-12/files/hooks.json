@@ -1,0 +1,30 @@
+{
+  "secret-guard": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command|write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "./scripts/secret-guard.sh",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "change-logger": {
+    "PostToolUse": [
+      {
+        "matcher": "write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "./scripts/change-logger.sh",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

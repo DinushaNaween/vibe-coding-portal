@@ -1,0 +1,19 @@
+{
+  "name": "Pocket Tracker App",
+  "short_name": "Tracker",
+  "description": "Mobile-first expense and client lead tracker built with Google Antigravity.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f4f6f9",
+  "theme_color": "#2563eb",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

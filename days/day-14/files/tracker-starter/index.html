@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cloud Tracker — Day 14 Supabase Starter</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --text: #18212f;
+      --muted: #5a6578;
+      --border: #dce2ec;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --success-bg: #ecfdf3;
+      --success-text: #166534;
+      --error-bg: #fef2f2;
+      --error-text: #991b1b;
+      --warning-bg: #fffbeb;
+      --warning-text: #92400e;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      display: grid;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    header h1 {
+      margin: 0 0 4px;
+      font-size: 1.45rem;
+    }
+
+    header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .banner {
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      border: 1px solid transparent;
+    }
+
+    .banner.warning {
+      background: var(--warning-bg);
+      color: var(--warning-text);
+      border-color: #fde68a;
+    }
+
+    .banner.error {
+      background: var(--error-bg);
+      color: var(--error-text);
+      border-color: #fecaca;
+    }
+
+    .banner.success {
+      background: var(--success-bg);
+      color: var(--success-text);
+      border-color: #bbf7d0;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .stat-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .stat-value {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    form {
+      display: grid;
+      gap: 12px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 540px) {
+      .form-row.two-col {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    input,
+    select,
+    textarea,
+    button {
+      font: inherit;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--text);
+    }
+
+    textarea {
+      min-height: 72px;
+      resize: vertical;
+    }
+
+    button {
+      min-height: 44px;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: #eef2f7;
+      color: var(--text);
+    }
+
+    .btn-danger {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      background: #eef2f7;
+      color: var(--text);
+      padding: 8px 14px;
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .entry-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .entry-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      display: grid;
+      gap: 10px;
+      background: #fcfdff;
+    }
+
+    .entry-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .entry-title {
+      font-weight: 700;
+      font-size: 1.02rem;
+      word-break: break-word;
+    }
+
+    .entry-amount {
+      font-weight: 700;
+      font-size: 1.05rem;
+      white-space: nowrap;
+    }
+
+    .entry-meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    .badge.done {
+      background: var(--success-bg);
+      color: var(--success-text);
+    }
+
+    .entry-notes {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .entry-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .empty-state,
+    .loading-state {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--muted);
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="card">
+      <h1>Cloud Tracker</h1>
+      <p>Track expenses or client leads in real time with Supabase Postgres.</p>
+    </header>
+
+    <!-- Shown automatically until you paste your Supabase URL and anon key -->
+    <div id="setupBanner" class="banner warning hidden" role="alert">
+      <strong>Setup Needed:</strong> Open <code>index.html</code> and replace
+      <code>PASTE_YOUR_SUPABASE_URL_HERE</code> and
+      <code>PASTE_YOUR_SUPABASE_ANON_KEY_HERE</code> with your project's public keys from
+      <strong>Supabase &rarr; Project Settings &rarr; API</strong>.
+      (Make sure you preview using <code>http://localhost:8000</code>, not <code>file://</code>.)
+    </div>
+
+    <!-- Feedback banner for errors and success messages -->
+    <div id="statusBanner" class="banner hidden" role="status" aria-live="polite"></div>
+
+    <!-- Summary Totals -->
+    <section class="card stats-grid" aria-label="Summary totals">
+      <div class="stat-box">
+        <div class="stat-label">Visible Entries</div>
+        <div id="totalCount" class="stat-value">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Total Amount</div>
+        <div id="totalAmount" class="stat-value">$0.00</div>
+      </div>
+    </section>
+
+    <!-- Create Form -->
+    <section class="card" aria-labelledby="formHeading">
+      <h2 id="formHeading" style="margin: 0 0 12px; font-size: 1.15rem;">Add New Entry</h2>
+      <form id="entryForm" novalidate>
+        <div class="form-row two-col">
+          <div>
+            <label for="entryType">Type</label>
+            <select id="entryType" name="entryType">
+              <option value="expense">Expense</option>
+              <option value="lead">Client Lead</option>
+            </select>
+          </div>
+          <div>
+            <label for="entryDate">Date</label>
+            <input id="entryDate" name="entryDate" type="date" required>
+          </div>
+        </div>
+
+        <div class="form-row two-col">
+          <div>
+            <label for="titleInput">Title or Client Name *</label>
+            <input id="titleInput" name="title" type="text" placeholder="e.g., Client Lunch or Acme Co." required>
+          </div>
+          <div>
+            <label for="amountInput">Amount / Value ($) *</label>
+            <input id="amountInput" name="amount" type="number" step="0.01" min="0" placeholder="0.00" required>
+          </div>
+        </div>
+
+        <div class="form-row two-col">
+          <div>
+            <label for="categoryInput">Category or Source</label>
+            <input id="categoryInput" name="category" type="text" placeholder="e.g., Meals, Software, Referral">
+          </div>
+          <div>
+            <label for="statusInput">Status</label>
+            <select id="statusInput" name="status">
+              <option value="Open">Open</option>
+              <option value="Done">Done</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="notesInput">Notes (optional)</label>
+          <textarea id="notesInput" name="notes" placeholder="Short context or next step..."></textarea>
+        </div>
+
+        <button id="submitBtn" class="btn-primary" type="submit">Save to Cloud</button>
+      </form>
+    </section>
+
+    <!-- Read / Update / Delete List -->
+    <section class="card" aria-labelledby="listHeading">
+      <div class="toolbar">
+        <h2 id="listHeading" style="margin: 0; font-size: 1.15rem;">Saved Entries</h2>
+        <div class="filter-group" role="group" aria-label="Filter entries">
+          <button type="button" class="filter-btn active" data-filter="all">All</button>
+          <button type="button" class="filter-btn" data-filter="expense">Expenses</button>
+          <button type="button" class="filter-btn" data-filter="lead">Leads</button>
+        </div>
+      </div>
+
+      <div id="loadingState" class="loading-state hidden">Loading entries from Supabase...</div>
+      <div id="emptyState" class="empty-state hidden">No entries found yet. Add your first item above!</div>
+      <ul id="entryList" class="entry-list"></ul>
+    </section>
+  </main>
+
+  <script type="module">
+    import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+    // =========================================================================
+    // STEP 1: Paste your Supabase Project URL and public `anon` key below.
+    // NEVER paste your `service_role` secret key into frontend JavaScript!
+    // =========================================================================
+    const SUPABASE_URL = 'PASTE_YOUR_SUPABASE_URL_HERE';
+    const SUPABASE_ANON_KEY = 'PASTE_YOUR_SUPABASE_ANON_KEY_HERE';
+
+    const TABLE_NAME = 'tracker_entries';
+
+    const setupBanner = document.getElementById('setupBanner');
+    const statusBanner = document.getElementById('statusBanner');
+    const entryForm = document.getElementById('entryForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const entryDateInput = document.getElementById('entryDate');
+    const titleInput = document.getElementById('titleInput');
+    const amountInput = document.getElementById('amountInput');
+    const categoryInput = document.getElementById('categoryInput');
+    const statusInput = document.getElementById('statusInput');
+    const entryTypeInput = document.getElementById('entryType');
+    const notesInput = document.getElementById('notesInput');
+    const entryList = document.getElementById('entryList');
+    const loadingState = document.getElementById('loadingState');
+    const emptyState = document.getElementById('emptyState');
+    const totalCountEl = document.getElementById('totalCount');
+    const totalAmountEl = document.getElementById('totalAmount');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+
+    // Default date input to today
+    entryDateInput.value = new Date().toISOString().split('T')[0];
+
+    let currentFilter = 'all';
+    let cachedEntries = [];
+
+    const isConfigured =
+      SUPABASE_URL.startsWith('https://') &&
+      !SUPABASE_URL.includes('PASTE_YOUR') &&
+      !SUPABASE_ANON_KEY.includes('PASTE_YOUR') &&
+      SUPABASE_ANON_KEY.length > 20;
+
+    if (!isConfigured) {
+      setupBanner.classList.remove('hidden');
+    }
+
+    const supabase = isConfigured ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+
+    function showBanner(type, message) {
+      statusBanner.className = `banner ${type}`;
+      statusBanner.textContent = message;
+      statusBanner.classList.remove('hidden');
+    }
+
+    function clearBanner() {
+      statusBanner.classList.add('hidden');
+      statusBanner.textContent = '';
+    }
+
+    function formatCurrency(value) {
+      const numeric = Number(value) || 0;
+      return new Intl.NumberFormat('en-US', {
+        style: 'currency',
+        currency: 'USD'
+      }).format(numeric);
+    }
+
+    function setLoading(isLoading) {
+      loadingState.classList.toggle('hidden', !isLoading);
+      if (isLoading) {
+        emptyState.classList.add('hidden');
+      }
+    }
+
+    function renderEntries() {
+      const visible = cachedEntries.filter((item) => {
+        if (currentFilter === 'all') return true;
+        return item.entry_type === currentFilter;
+      });
+
+      totalCountEl.textContent = String(visible.length);
+      const sum = visible.reduce((acc, item) => acc + Number(item.amount || 0), 0);
+      totalAmountEl.textContent = formatCurrency(sum);
+
+      entryList.replaceChildren();
+
+      if (visible.length === 0) {
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      for (const item of visible) {
+        const li = document.createElement('li');
+        li.className = 'entry-item';
+
+        const topRow = document.createElement('div');
+        topRow.className = 'entry-top';
+
+        const titleEl = document.createElement('div');
+        titleEl.className = 'entry-title';
+        // Always use textContent (never innerHTML) so user input cannot run scripts (XSS safety)
+        titleEl.textContent = item.title;
+
+        const amountEl = document.createElement('div');
+        amountEl.className = 'entry-amount';
+        amountEl.textContent = formatCurrency(item.amount);
+
+        topRow.append(titleEl, amountEl);
+
+        const metaRow = document.createElement('div');
+        metaRow.className = 'entry-meta';
+
+        const typeBadge = document.createElement('span');
+        typeBadge.className = 'badge';
+        typeBadge.textContent = item.entry_type === 'lead' ? 'Lead' : 'Expense';
+
+        const statusBadge = document.createElement('span');
+        statusBadge.className = item.status === 'Done' ? 'badge done' : 'badge';
+        statusBadge.textContent = item.status;
+
+        const categorySpan = document.createElement('span');
+        categorySpan.textContent = `${item.category || 'General'} • ${item.entry_date}`;
+
+        metaRow.append(typeBadge, statusBadge, categorySpan);
+
+        li.append(topRow, metaRow);
+
+        if (item.notes && item.notes.trim() !== '') {
+          const notesP = document.createElement('p');
+          notesP.className = 'entry-notes';
+          notesP.textContent = item.notes;
+          li.append(notesP);
+        }
+
+        const actionsRow = document.createElement('div');
+        actionsRow.className = 'entry-actions';
+
+        const toggleBtn = document.createElement('button');
+        toggleBtn.type = 'button';
+        toggleBtn.className = 'btn-secondary';
+        toggleBtn.textContent = item.status === 'Done' ? 'Reopen' : 'Mark Done';
+        toggleBtn.addEventListener('click', () => handleToggleStatus(item));
+
+        const deleteBtn = document.createElement('button');
+        deleteBtn.type = 'button';
+        deleteBtn.className = 'btn-danger';
+        deleteBtn.textContent = 'Delete';
+        deleteBtn.addEventListener('click', () => handleDelete(item.id));
+
+        actionsRow.append(toggleBtn, deleteBtn);
+        li.append(actionsRow);
+
+        entryList.append(li);
+      }
+    }
+
+    async function loadEntries() {
+      if (!supabase) {
+        renderEntries();
+        return;
+      }
+
+      setLoading(true);
+      clearBanner();
+
+      const { data, error } = await supabase
+        .from(TABLE_NAME)
+        .select('*')
+        .order('entry_date', { ascending: false })
+        .order('created_at', { ascending: false });
+
+      setLoading(false);
+
+      if (error) {
+        console.error('Supabase load error:', error);
+        showBanner('error', `Could not load entries: ${error.message}`);
+        return;
+      }
+
+      cachedEntries = data || [];
+      renderEntries();
+    }
+
+    async function handleCreate(event) {
+      event.preventDefault();
+      clearBanner();
+
+      if (!supabase) {
+        showBanner('error', 'Please add your Supabase URL and anon key in index.html first.');
+        return;
+      }
+
+      const title = titleInput.value.trim();
+      const amount = Number(amountInput.value);
+      const entryDate = entryDateInput.value;
+
+      if (!title) {
+        showBanner('error', 'Please enter a title or client name.');
+        titleInput.focus();
+        return;
+      }
+
+      if (Number.isNaN(amount) || amount < 0) {
+        showBanner('error', 'Please enter a valid amount (0 or greater).');
+        amountInput.focus();
+        return;
+      }
+
+      if (!entryDate) {
+        showBanner('error', 'Please select a date.');
+        entryDateInput.focus();
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Saving...';
+
+      const payload = {
+        entry_type: entryTypeInput.value,
+        title,
+        category: categoryInput.value.trim() || 'General',
+        amount,
+        status: statusInput.value,
+        notes: notesInput.value.trim(),
+        entry_date: entryDate
+      };
+
+      const { error } = await supabase.from(TABLE_NAME).insert([payload]);
+
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Save to Cloud';
+
+      if (error) {
+        console.error('Supabase insert error:', error);
+        showBanner('error', `Could not save entry: ${error.message}`);
+        return;
+      }
+
+      entryForm.reset();
+      entryDateInput.value = new Date().toISOString().split('T')[0];
+      showBanner('success', 'Saved to Supabase!');
+      await loadEntries();
+    }
+
+    async function handleToggleStatus(item) {
+      if (!supabase) return;
+      clearBanner();
+
+      const nextStatus = item.status === 'Done' ? 'Open' : 'Done';
+      const { error } = await supabase
+        .from(TABLE_NAME)
+        .update({ status: nextStatus })
+        .eq('id', item.id);
+
+      if (error) {
+        console.error('Supabase update error:', error);
+        showBanner('error', `Could not update status: ${error.message}`);
+        return;
+      }
+
+      showBanner('success', `Marked "${item.title}" as ${nextStatus}.`);
+      await loadEntries();
+    }
+
+    async function handleDelete(id) {
+      if (!supabase) return;
+      clearBanner();
+
+      const { error } = await supabase
+        .from(TABLE_NAME)
+        .delete()
+        .eq('id', id);
+
+      if (error) {
+        console.error('Supabase delete error:', error);
+        showBanner('error', `Could not delete entry: ${error.message}`);
+        return;
+      }
+
+      showBanner('success', 'Entry deleted.');
+      await loadEntries();
+    }
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        renderEntries();
+      });
+    });
+
+    entryForm.addEventListener('submit', handleCreate);
+
+    loadEntries();
+  </script>
+</body>
+</html>

@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO Meta Tags -->
+  <title>Maple &amp; Mug Roastery | Neighborhood Espresso, Pastries &amp; Catering</title>
+  <meta name="description"
+    content="Small-batch espresso, warm sourdough pastries, reserved remote-work tables, and office pastry boxes in Oakwood. Order or inquire online." />
+
+  <!-- Open Graph (Link Preview Card for WhatsApp, LinkedIn, Slack, iMessage) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Maple &amp; Mug Roastery — Oakwood Neighborhood Cafe" />
+  <meta property="og:description"
+    content="Small-batch espresso, warm sourdough pastries, and fast fiber Wi-Fi. Reserve a table or book office catering in seconds." />
+  <meta property="og:url" content="https://your-username.github.io/maple-and-mug/" />
+  <meta property="og:image"
+    content="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1200&q=80" />
+
+  <style>
+    :root {
+      --bg: #faf6f1;
+      --surface: #ffffff;
+      --text: #1f1b18;
+      --muted: #5c534c;
+      --primary: #4a2c2a;
+      --primary-hover: #361e1c;
+      --accent: #3f6a4f;
+      --border: #e7dfd6;
+      --error: #b91c1c;
+      --success-bg: #ecfdf5;
+      --success-text: #065f46;
+      --warn-bg: #fffbeb;
+      --warn-text: #92400e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header & Navigation */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 64px;
+      flex-wrap: wrap;
+      padding: 8px 0;
+    }
+
+    .brand {
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 500;
+      padding: 10px 6px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 1rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: background-color 0.15s ease, transform 0.05s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 56px 0 48px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4.5vw, 2.9rem);
+      line-height: 1.15;
+      margin-bottom: 16px;
+      color: var(--primary);
+    }
+
+    .hero p {
+      font-size: 1.08rem;
+      color: var(--muted);
+      margin-bottom: 24px;
+      max-width: 56ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 10px 28px rgba(74, 44, 42, 0.07);
+    }
+
+    .hero-card h2 {
+      font-size: 1.1rem;
+      margin-bottom: 12px;
+      color: var(--primary);
+    }
+
+    .hero-card ul {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      color: var(--muted);
+    }
+
+    /* Sections */
+    section {
+      padding: 48px 0;
+    }
+
+    .section-title {
+      font-size: 1.75rem;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+
+    /* Services Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .price-tag {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .card p {
+      color: var(--muted);
+    }
+
+    /* Testimonials */
+    .trust-section {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .quote-author {
+      font-weight: 600;
+      color: var(--primary);
+      font-size: 0.95rem;
+    }
+
+    /* Contact Form */
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    form {
+      display: grid;
+      gap: 16px;
+    }
+
+    .field {
+      display: grid;
+      gap: 6px;
+    }
+
+    label {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 14px;
+      border: 1px solid #cfc4b8;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 1rem;
+      background: #ffffff;
+      color: var(--text);
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    .form-status {
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      display: none;
+    }
+
+    .form-status.success {
+      display: block;
+      background: var(--success-bg);
+      color: var(--success-text);
+      border: 1px solid #a7f3d0;
+    }
+
+    .form-status.error {
+      display: block;
+      background: #fef2f2;
+      color: var(--error);
+      border: 1px solid #fecaca;
+    }
+
+    .form-status.warning {
+      display: block;
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border: 1px solid #fde68a;
+    }
+
+    footer {
+      text-align: center;
+      padding: 32px 20px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (min-width: 768px) {
+      .hero-grid {
+        grid-template-columns: 1.3fr 0.9fr;
+      }
+
+      .cards-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .testimonials-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container nav-bar">
+      <a class="brand" href="#top">Maple &amp; Mug Roastery</a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#services">Menu &amp; Passes</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact" class="btn btn-primary">Book Catering</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">412 Maple Ave, Oakwood</span>
+          <h1>Small-batch espresso, warm sourdough pastries, and fast Wi-Fi.</h1>
+          <p>
+            Whether you need a 2-minute morning commuter pickup, a quiet desk for focused work, or
+            fresh pastry boxes for your Friday team meeting, we keep Oakwood caffeinated.
+          </p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary">Request Catering or Table</a>
+            <a href="#services" class="btn btn-secondary">See Passes &amp; Pricing</a>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Hours and highlights">
+          <h2>Today at Maple &amp; Mug</h2>
+          <ul>
+            <li><strong>Mon–Fri:</strong> 6:30 AM – 4:00 PM</li>
+            <li><strong>Sat–Sun:</strong> 7:30 AM – 5:00 PM</li>
+            <li><strong>Fiber Wi-Fi:</strong> 300 Mbps + Booth Power</li>
+            <li><strong>Fresh Bake:</strong> 6:30 AM &amp; 10:00 AM daily</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <h2 class="section-title">Popular Offerings</h2>
+        <p class="section-subtitle">Simple local pricing with zero surprise fees.</p>
+
+        <div class="cards-grid">
+          <article class="card">
+            <div>
+              <h3>Morning Commuter Pass</h3>
+              <p>Any daily drip coffee or espresso drink plus a warm butter croissant, ready on the pickup shelf in
+                under 3 minutes.</p>
+            </div>
+            <div class="price-tag">$24 / week</div>
+          </article>
+
+          <article class="card">
+            <div>
+              <h3>Remote Work Day Table</h3>
+              <p>Reserved window booth with power outlet, bottomless house filter coffee, and quiet background acoustic
+                playlist.</p>
+            </div>
+            <div class="price-tag">$12 / day</div>
+          </article>
+
+          <article class="card">
+            <div>
+              <h3>Office Pastry &amp; Coffee Box</h3>
+              <p>Insulated hot carafe serving 10 people (cups, lids, oat &amp; whole milk included) plus 12 seasonal
+                pastries.</p>
+            </div>
+            <div class="price-tag">$48 / box</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="reviews" class="trust-section">
+      <div class="container">
+        <h2 class="section-title">What Neighbors Say</h2>
+        <p class="section-subtitle">Trusted by Oakwood commuters, parents, and remote teams.</p>
+
+        <div class="cards-grid testimonials-grid">
+          <blockquote class="card">
+            <p>“Best oat cortado in Oakwood, and the Wi-Fi never drops during my morning Zoom calls.”</p>
+            <footer class="quote-author">— Priya K., Product Designer</footer>
+          </blockquote>
+
+          <blockquote class="card">
+            <p>“We order two Office Pastry Boxes every Friday morning—always on time and still warm.”</p>
+            <footer class="quote-author">— Marcus T., Dental Clinic Manager</footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact-box">
+          <h2 class="section-title">Book Catering or Reserve a Table</h2>
+          <p class="section-subtitle">Send a quick note and we will reply by email within 2 business hours.</p>
+
+          <!-- Static Contact Form powered by Web3Forms (https://web3forms.com) -->
+          <form id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+            <!-- Replace YOUR_WEB3FORMS_ACCESS_KEY with your free key from https://web3forms.com -->
+            <input type="hidden" name="access_key" id="accessKeyInput" value="YOUR_WEB3FORMS_ACCESS_KEY" />
+            <input type="hidden" name="subject" value="New Inquiry from Maple & Mug Website" />
+            <!-- Honeypot field to reduce spam bots -->
+            <input type="checkbox" name="botcheck" style="display: none;" tabindex="-1" autocomplete="off" />
+
+            <div class="field">
+              <label for="name">Your Name</label>
+              <input id="name" name="name" type="text" placeholder="Jordan Lee" required />
+            </div>
+
+            <div class="field">
+              <label for="email">Email Address</label>
+              <input id="email" name="email" type="email" placeholder="jordan@example.com" required />
+            </div>
+
+            <div class="field">
+              <label for="topic">What can we help with?</label>
+              <select id="topic" name="topic">
+                <option value="Office Catering Box ($48)">Office Catering Box ($48)</option>
+                <option value="Remote Work Day Table ($12)">Remote Work Day Table ($12)</option>
+                <option value="Morning Commuter Pass ($24/wk)">Morning Commuter Pass ($24/wk)</option>
+                <option value="Private Evening Event">Private Evening Event</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="message">Details (Date, Time, or Dietary Notes)</label>
+              <textarea id="message" name="message" placeholder="Looking for 2 pastry boxes for Friday at 8:30 AM..."
+                required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" id="submitBtn">Send Inquiry</button>
+            <div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Maple &amp; Mug Roastery • 412 Maple Avenue, Oakwood • hello@mapleandmug.example</p>
+  </footer>
+
+  <script>
+    const form = document.getElementById("contactForm");
+    const statusBox = document.getElementById("formStatus");
+    const submitBtn = document.getElementById("submitBtn");
+    const accessKeyInput = document.getElementById("accessKeyInput");
+
+    function showStatus(message, type) {
+      statusBox.textContent = message;
+      statusBox.className = `form-status ${type}`;
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const key = accessKeyInput.value.trim();
+      if (!key || key === "YOUR_WEB3FORMS_ACCESS_KEY") {
+        showStatus(
+          "Setup needed: Get a free Access Key at web3forms.com and paste it into the access_key input in index.html.",
+          "warning"
+        );
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending...";
+      statusBox.className = "form-status";
+      statusBox.textContent = "";
+
+      try {
+        const formData = new FormData(form);
+        const response = await fetch(form.action, {
+          method: "POST",
+          body: formData,
+          headers: { Accept: "application/json" },
+        });
+        const data = await response.json();
+
+        if (response.ok && data.success) {
+          showStatus("Thanks! Your inquiry has been sent—we will reply shortly.", "success");
+          form.reset();
+        } else {
+          showStatus(data.message || "Could not send message. Please check your form details.", "error");
+        }
+      } catch (err) {
+        showStatus("Network error while sending. Please check your internet connection and try again.", "error");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Send Inquiry";
+      }
+    });
+  </script>
+</body>
+
+</html>

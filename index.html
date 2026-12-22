@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vibe Coding to Production · Student Portal (Days 7–21)</title>
+    <meta
+      name="description"
+      content="Student learning portal for Web Development with Google Antigravity (Days 7–21). Interactive slides, handbooks, notes, tutorials, and downloadable starter packs."
+    />
+    <link rel="stylesheet" href="./assets/portal.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#mainContent">Skip to main content</a>
+
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a class="brand" href="#home" id="brandHomeLink">
+          <span class="brand-mark" aria-hidden="true">VC</span>
+          <span class="brand-text">
+            <strong>Vibe Coding to Production</strong>
+            <span>Student Portal · Days 7–21</span>
+          </span>
+        </a>
+
+        <nav class="topbar-actions" aria-label="Portal navigation">
+          <a class="btn btn-ghost btn-sm" href="#home" id="navHomeBtn">Home</a>
+          <button
+            type="button"
+            class="progress-pill"
+            id="progressPill"
+            title="Click to jump to the next uncompleted day"
+          >
+            <span class="progress-dot" aria-hidden="true"></span>
+            <span id="progressText">0 / 15 Completed</span>
+          </button>
+          <button type="button" class="btn btn-outline btn-sm" id="printBtn">
+            Print View
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="mainContent" class="container main-content">
+      <!-- HOME VIEW -->
+      <section id="homeView" aria-labelledby="heroTitle">
+        <div class="hero-card">
+          <div class="hero-copy">
+            <span class="hero-eyebrow">Google Antigravity Curriculum · Days 7–21</span>
+            <h1 id="heroTitle">Your Complete Vibe Coding Study Hub</h1>
+            <p class="hero-desc">
+              Pick any day below to open interactive slides, the hands-on student handbook,
+              quick-reference cheatsheet, step-by-step tutorial, and downloadable starter pack.
+              No accounts, no installs, and works offline once downloaded.
+            </p>
+            <div class="hero-meta">
+              <span class="meta-chip">15 Complete Sessions</span>
+              <span class="meta-chip">5 Learning Phases</span>
+              <span class="meta-chip">Works on Phone &amp; Laptop</span>
+            </div>
+          </div>
+          <div class="hero-progress-box" aria-label="Course progress summary">
+            <div class="hero-progress-top">
+              <span class="hero-progress-label">Your Progress</span>
+              <strong id="heroProgressCount">0 / 15</strong>
+            </div>
+            <div
+              class="progress-track"
+              role="progressbar"
+              aria-valuemin="0"
+              aria-valuemax="15"
+              aria-valuenow="0"
+              aria-label="Completed lessons"
+              id="heroProgressBarWrap"
+            >
+              <div class="progress-fill" id="heroProgressFill"></div>
+            </div>
+            <p class="hero-progress-note" id="heroProgressNote">
+              Tick off each day as you finish class. Saved automatically in this browser.
+            </p>
+          </div>
+        </div>
+
+        <section class="controls-bar" aria-label="Filter and search lessons">
+          <div class="phase-tabs" id="phaseTabs" role="tablist" aria-label="Filter by phase"></div>
+
+          <div class="search-row">
+            <div class="search-wrap">
+              <label class="sr-only" for="searchInput">Search lessons by topic or keyword</label>
+              <input
+                type="search"
+                id="searchInput"
+                class="search-input"
+                placeholder="Search topics (e.g., Git, Supabase, PWA, security, Stripe)…"
+                autocomplete="off"
+              />
+            </div>
+            <span class="result-count" id="resultCount" aria-live="polite">15 lessons</span>
+            <button type="button" class="btn btn-outline btn-sm" id="resetProgressBtn">
+              Reset Progress
+            </button>
+          </div>
+        </section>
+
+        <div class="days-grid" id="daysGrid" aria-live="polite"></div>
+
+        <div class="empty-state" id="emptyState" hidden>
+          <h2>No matching lessons found</h2>
+          <p>Try a shorter keyword like <strong>Git</strong>, <strong>Prompt</strong>, <strong>Database</strong>, or <strong>Demo</strong>.</p>
+          <button type="button" class="btn btn-primary" id="clearSearchBtn">
+            Clear Search &amp; Filters
+          </button>
+        </div>
+      </section>
+
+      <!-- DAY DETAIL VIEW -->
+      <section id="dayView" hidden aria-live="polite">
+        <div class="day-nav-bar">
+          <a class="btn btn-outline btn-sm" href="#home" id="backAllDaysBtn">← All Days</a>
+          <div class="day-nav-group">
+            <a class="btn btn-outline btn-sm" id="prevDayBtn" href="#home">← Prev Day</a>
+            <a class="btn btn-outline btn-sm" id="nextDayBtn" href="#home">Next Day →</a>
+            <button type="button" class="btn btn-done-toggle btn-sm" id="dayCompleteToggle" aria-pressed="false">
+              Mark Completed
+            </button>
+          </div>
+        </div>
+
+        <article class="day-hero-card">
+          <div class="day-hero-media">
+            <img id="dayHeroImg" alt="" />
+          </div>
+          <div class="day-hero-body">
+            <div class="badge-row">
+              <span class="badge" id="dayNumBadge">Day 7</span>
+              <span class="badge badge-phase" id="dayPhaseBadge">Phase 1 · Foundations</span>
+            </div>
+            <h1 id="dayTitle">Lesson Title</h1>
+            <p class="day-subtitle" id="daySubtitle">Lesson subtitle.</p>
+            <div class="analogy-box">
+              <span class="analogy-label">Everyday Analogy</span>
+              <p id="dayAnalogy"></p>
+            </div>
+            <div class="day-hero-actions">
+              <a class="btn btn-primary" id="downloadZipBtn" href="./" download>
+                Download Full Day Pack (.zip)
+              </a>
+              <a class="btn btn-outline" id="openFullHubHeroBtn" href="./" target="_blank" rel="noopener noreferrer">
+                Open Learning Hub ↗
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Section 1: Interactive Class Materials -->
+        <section class="detail-section" aria-labelledby="sec1Heading">
+          <div class="section-head">
+            <h2 id="sec1Heading">1. Interactive Class Materials</h2>
+            <p>Opens the all-in-one interactive study hub right inside your browser — no downloads needed.</p>
+          </div>
+          <div class="launcher-grid" id="launcherGrid"></div>
+        </section>
+
+        <!-- Section 2: Notes & Tutorial -->
+        <section class="detail-section" aria-labelledby="sec2Heading">
+          <div class="section-head">
+            <h2 id="sec2Heading">2. Read Notes &amp; Step-by-Step Tutorial</h2>
+            <p>Plain-English guides with copy-paste prompts. Switch tabs below to read each one right here.</p>
+          </div>
+
+          <div class="doc-card">
+            <div class="doc-tabs" role="tablist" aria-label="Lesson guides">
+              <button
+                type="button"
+                class="doc-tab"
+                role="tab"
+                id="tabStartHere"
+                aria-selected="true"
+                aria-controls="docPanel"
+                data-doc="startHere"
+              >
+                Start Here Guide
+              </button>
+              <button
+                type="button"
+                class="doc-tab"
+                role="tab"
+                id="tabNotes"
+                aria-selected="false"
+                aria-controls="docPanel"
+                data-doc="notes"
+                tabindex="-1"
+              >
+                Student Notes
+              </button>
+              <button
+                type="button"
+                class="doc-tab"
+                role="tab"
+                id="tabTutorial"
+                aria-selected="false"
+                aria-controls="docPanel"
+                data-doc="tutorial"
+                tabindex="-1"
+              >
+                Tutorial &amp; Exercise
+              </button>
+            </div>
+            <div class="doc-panel" id="docPanel" role="tabpanel" aria-labelledby="tabStartHere">
+              <div class="md-body" id="docContent"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 3: Starter Files & Worksheets -->
+        <section class="detail-section" aria-labelledby="sec3Heading">
+          <div class="section-head">
+            <h2 id="sec3Heading">3. Starter Files &amp; Worksheets</h2>
+            <p>Preview and copy code templates directly, or download individual files to your laptop.</p>
+          </div>
+          <div class="files-grid" id="filesGrid"></div>
+          <p class="files-empty" id="filesEmpty" hidden>
+            All guides for this day are included in the tabs above and the Full Day Pack (.zip) download.
+          </p>
+        </section>
+
+        <!-- Section 4: Next-Class Prep -->
+        <aside class="prep-callout" aria-label="Next class preparation">
+          <div class="prep-badge">Before Next Class</div>
+          <p id="dayTakeHomePrep"></p>
+        </aside>
+      </section>
+
+      <!-- LOCKED DAY VIEW -->
+      <section id="lockedView" hidden aria-live="polite">
+        <div class="day-nav-bar">
+          <a class="btn btn-outline btn-sm" href="#home">← All Days</a>
+        </div>
+
+        <article class="locked-card">
+          <div class="locked-card-media">
+            <img id="lockedHeroImg" alt="" />
+            <span class="tile-lock-ribbon" id="lockedRibbon">🔒 Locked</span>
+          </div>
+          <div class="locked-card-body">
+            <div class="badge-row">
+              <span class="badge" id="lockedNumBadge">Day 11</span>
+              <span class="badge badge-phase" id="lockedPhaseBadge">Phase 2 · Antigravity</span>
+            </div>
+            <h1 id="lockedTitle">Upcoming Lesson</h1>
+            <p class="day-subtitle" id="lockedSubtitle"></p>
+
+            <div class="locked-notice-box">
+              <span class="locked-notice-label">🔒 Lesson Not Open Yet</span>
+              <p class="locked-unlock-time" id="lockedUnlockAt"></p>
+              <p class="locked-countdown" id="lockedCountdown"></p>
+            </div>
+
+            <div class="day-hero-actions">
+              <a class="btn btn-outline" href="#home">← Back to All Days</a>
+              <a class="btn btn-primary" id="lockedLatestOpenBtn" href="#home">Open Latest Available Day →</a>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>
+          <strong>Vibe Coding to Production (Days 7–21)</strong> · Student-safe static portal.
+          Zero accounts, zero trackers, and 100% offline-friendly.
+        </p>
+        <p class="footer-muted" id="footerMeta">Progress is saved only inside this browser.</p>
+      </div>
+    </footer>
+
+    <!-- File Preview Dialog -->
+    <dialog id="filePreviewDialog" class="preview-dialog" closedby="any" aria-labelledby="previewDialogTitle">
+      <div class="preview-header">
+        <div class="preview-title-wrap">
+          <h2 id="previewDialogTitle">File Preview</h2>
+          <p id="previewDialogMeta" class="preview-meta"></p>
+        </div>
+        <div class="preview-actions">
+          <button type="button" class="btn btn-outline btn-sm" id="previewCopyBtn">Copy Contents</button>
+          <a class="btn btn-primary btn-sm" id="previewDownloadBtn" href="./" download>Download</a>
+          <button type="button" class="btn btn-ghost btn-sm" id="previewCloseBtn" aria-label="Close preview">
+            Close ✕
+          </button>
+        </div>
+      </div>
+      <div class="preview-body">
+        <pre class="preview-pre"><code id="previewDialogCode"></code></pre>
+      </div>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="./assets/portal-data.js"></script>
+    <script src="./assets/schedule.js"></script>
+    <script src="./assets/portal.js"></script>
+  </body>
+</html>
