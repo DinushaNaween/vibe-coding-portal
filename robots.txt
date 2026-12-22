@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dinushanaween.github.io/vibe-coding-portal/sitemap.xml
