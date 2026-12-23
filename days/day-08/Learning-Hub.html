@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Day 8 Complete Kit: Git, GitHub &amp; Going Live</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Ctext x='32' y='41' text-anchor='middle' fill='%23fff' font-family='sans-serif' font-size='27' font-weight='800'%3EVC%3C/text%3E%3C/svg%3E">
   <style>
 :root {
   --bg: #f8fafc;
@@ -1190,7 +1191,114 @@ pre code {
         break-inside: avoid;
       }
     }
-  </style>
+  
+/* === GRID-OVERFLOW-FIX-START === */
+html,
+body {
+  overflow-x: clip;
+}
+.container,
+.content,
+.hero-box,
+.section-card,
+.mini-card,
+.recovery-helper,
+.recovery-panel,
+.sheet,
+.ref-box {
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.card,
+.callout,
+.code-block-wrap,
+figure,
+.layout > *,
+.section-card > *,
+.hero-box > *,
+.two-col > *,
+.cards-grid > *,
+.grid-2 > *,
+.grid-3 > *,
+.grid-4 > *,
+.grid-5 > *,
+.split-hero > *,
+.hub-hero > *,
+.materials-grid > *,
+.trio-row > * {
+  min-width: 0;
+}
+.section-card,
+.hero-box,
+.mini-card,
+.ref-box,
+.card {
+  overflow-wrap: break-word;
+}
+.section-card pre,
+.recovery-panel pre,
+.ref-box pre,
+.code-block-wrap pre,
+.slide pre {
+  max-width: 100%;
+  overflow-x: auto;
+}
+@media (max-width: 960px) {
+  table.handbook-table,
+  table.clean-table {
+    display: block;
+    overflow-x: auto;
+    max-width: 100%;
+  }
+}
+/* === GRID-OVERFLOW-FIX-END === */
+
+/* === MOBILE-AND-PRE-FIX === */
+.section-card *,
+.hero-box *,
+.ref-box *,
+.slide * {
+  min-width: 0;
+}
+.check-box,
+.num-circle,
+.tab-btn,
+.ctrl-btn,
+.badge {
+  flex-shrink: 0;
+}
+.slide {
+  overflow-x: clip;
+}
+.slide code,
+.checklist li,
+.section-card code,
+.ref-box code,
+.mini-card p,
+.card p,
+.card h3 {
+  overflow-wrap: anywhere;
+}
+.checklist li {
+  flex-wrap: wrap;
+}
+.section-card pre,
+.recovery-panel pre,
+.ref-box pre,
+.code-block-wrap pre,
+.slide pre {
+  max-width: 100%;
+  width: 100%;
+  overflow-x: auto;
+  box-sizing: border-box;
+}
+.slide-kicker .badge {
+  flex-shrink: 1;
+  white-space: normal;
+  max-width: 100%;
+}
+/* === END-MOBILE-AND-PRE-FIX === */
+</style>
 </head>
 <body data-active-view="hub">
 
